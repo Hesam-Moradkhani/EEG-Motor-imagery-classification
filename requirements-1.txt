@@ -1,0 +1,19 @@
+mne
+scikit-learn
+numpy
+matplotlib
+jupyter
+
+
+import mne
+from mne.decoding import CSP
+from mne import Epochs, pick_types, events_from_annotations
+from mne.io import read_raw_gdf
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import cross_val_score, ShuffleSplit
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, precision_score, recall_score, confusion_matrix
+
