@@ -9,7 +9,6 @@ Classification of **4-class motor imagery** (Left Hand, Right Hand, Foot, Tongue
 | EEG Channels | 22 channels |
 | Time window | 2-6 seconds post-cue |
 | Frequency band | 8-30 Hz (bandpass filtered) |
-| Chance level | 25% |
 
 ---
 ## Key Results
@@ -33,7 +32,6 @@ Classification of **4-class motor imagery** (Left Hand, Right Hand, Foot, Tongue
 ### 2. Feature Extraction: CSP
 - **Common Spatial Patterns (CSP)** for discriminative spatial filtering
 - Tested components: `4, 6, 8, 10, 12, 16, 32`
-- Log-variance transformation applied to CSP features
 
 ### 3. Classification
 - **Linear Discriminant Analysis (LDA)** - Primary classifier
@@ -45,7 +43,7 @@ Classification of **4-class motor imagery** (Left Hand, Right Hand, Foot, Tongue
 
 ---
 
-## 📈 Experimental Results
+## Experimental Results
 
 ### Subject A01 - LDA Performance
 
@@ -80,7 +78,7 @@ Classification of **4-class motor imagery** (Left Hand, Right Hand, Foot, Tongue
 
 ---
 
-## 📊 SVM Performance Summary
+## SVM Performance Summary
 
 <details>
 <summary>Click to expand SVM results</summary>
@@ -113,7 +111,7 @@ Classification of **4-class motor imagery** (Left Hand, Right Hand, Foot, Tongue
 
 ---
 
-## 💡 Key Findings
+## Key Findings
 
 ### 1. LDA Outperforms SVM for CSP Features
 - Average advantage: **+3.7%** across all configurations
@@ -123,8 +121,8 @@ Classification of **4-class motor imagery** (Left Hand, Right Hand, Foot, Tongue
 
 | Subject | Optimal Components | Accuracy |
 |:-------:|:------------------:|:--------:|
-| A01 (difficult) | 16 | 63.6% |
-| A02 (easy) | 12 | 74.5% |
+| A01  | 16 | 63.6% |
+| A02 | 12 | 74.5% |
 | **Recommended** | **12-16** | **~69% average** |
 
 ### 3. Diminishing Returns Beyond 16 Components
@@ -138,25 +136,6 @@ Classification of **4-class motor imagery** (Left Hand, Right Hand, Foot, Tongue
 | A01 | **75.9%** | CSP 16 + LDA |
 | A02 | **82.8%** | CSP 8 or 32 + LDA |
 
-### 5. Large Inter-Subject Variability
-- A02 performs **~11% better** than A01
-- Normal in BCI research
 
----
 
-## 📊 Performance Visualization
 
-```text
-Accuracy vs CSP Components (LDA)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-75% ┤                              ○━━●━━○ (A02)
-    │                          ●━━●┃  ┃  ┃
-70% ┤                    ●━━●  ┃  ┃┃  ┃  ┃
-    │              ●━━●  ┃  ┃  ┃  ┃┃  ┃  ┃
-65% ┤        ●━━●  ┃  ┃  ┃  ┃  ┃  ┃┃  ┃  ┃
-    │  ●━━●  ┃  ┃  ┃  ┃  ┃  ┃  ┃  ┃┃  ┃  ┃
-60% ┤  ┃  ┃  ┃  ┃  ┃  ┃  ┃  ┃  ┃  ┃┃  ┃  ● (A01)
-    └──┴──┴──┴──┴──┴──┴──┴──┴──┴──┴──┴──┴──┴──┴
-      4     6     8     10    12    16    32
-
-● = A01 LDA  ○ = A02 LDA  ━ = Performance range
